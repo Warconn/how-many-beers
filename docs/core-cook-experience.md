@@ -789,3 +789,14 @@ use the effective corrected phase start, with the original and correction retain
 in Activity. Multi-day schedule labels include weekday, month and day.
 Older brisket methods with authored idle planning gaps retain their established
 execution policy when starting; the future-window metadata is for current methods.
+
+## Next-action priority and dish status (#173)
+
+Multi-dish Cooking Mode adds compact actual activity rows beneath the Beerometer.
+Single-dish layout is unchanged. Cooking and Home use the same eligible manual
+selection with stable chronological ties: reliably due work and active due
+interventions precede future work, while stale ended-activity checkpoints yield.
+Authored readiness gates require recorded progress. The full chronological
+checklist, shared completion handler, repeated observations and independent actual
+boundaries remain intact. Status is a read-only view of existing activity replay;
+no persisted status, forecast or scheduler change is introduced.
