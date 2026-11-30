@@ -106,3 +106,13 @@ explicitly ends its own running predecessor. Distinct readiness gates still need
 their own actual completion. A permanent unit test reproduces this failure and
 checks both resulting physical boundaries. Existing Android/iPhone offline tests
 and all their archive/event assertions remain unchanged.
+
+### Historical account-fixture clocks
+
+Required account CI also exposed two existing November 26 planning fixtures that
+used the live browser clock. After that date, the existing planner correctly
+rebases past preparation to now, while those tests still expect the original
+23:35 start. The production baseline reproduces the same failure. The two tests
+now install a November 25 browser clock before setup. Their exact timing,
+save/reload, other-dish and archive-integrity assertions remain unchanged. No
+planning or forecasting code was changed to accommodate expired fixture dates.
