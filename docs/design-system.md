@@ -291,6 +291,16 @@ starts stay explicitly distinct; uncertain/conditional work has no false countdo
 Passive waiting uses quiet text rather than a new action. Keep the full-width
 Continue cooking primary and the compact View cook / Cancel cook second row with
 44px targets. The summary itself has no completion or navigation control.
+## Planning share placement
+
+Share plan is a quiet, labeled 44px action in the serving-plan header, alongside
+existing contextual plan controls. It applies to the whole meal. Do not float
+sharing controls between the Beerometer and menu. Keep native sharing as the
+primary flow; browsers without native sharing use a small, dismissible native
+dialog containing the read-only snapshot and Copy plan text. Native cancellation
+does not copy or open fallback UI. Clipboard failure preserves selectable text.
+
+
 ## Parallel activity feedback (#3)
 
 Keep the existing Beerometer and flat chronological rows. Place a readable quiet
