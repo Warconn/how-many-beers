@@ -715,7 +715,7 @@ function CookExperience() {
           {!methodReview&&<ServingPlan shareAction={timeline.length>0?<SharePlanButton meal={meal} timeline={timeline}/>:undefined} onDiscard={workspace.plansEnabled&&workspace.isSelectedPlan?()=>void discardPlan(meal.id).catch(()=>{/* Existing save state retains failure and retry. */}):undefined} discardDisabled={discardingPlan||workspace.locked} meal={meal} hasSteps={timeline.length>0} startAt={plan?.startAt??null} now={clockNow} readyAt={plan?.readyAt??projection?.finish??null} lateMinutes={plan?.lateMinutes??0} suggestion={plan?.suggestedServeAt??null}
             onName={name=>patch(m=>({...m,name}))}
             onServe={serveAt=>{patch(m=>({...m,serveAt}));setClockNow(Date.now());}}
-            onSuggestion={()=>{if(plan?.suggestedServeAt)safelyPatch(m=>({...m,serveAt:formatLocalDateTime(plan.suggestedServeAt!,Intl.DateTimeFormat().resolvedOptions().timeZone)}));}}/>}
+            onSuggestion={()=>{const now=Date.now();const fresh=planningReadiness(meal,rawTimeline,now);setClockNow(now);if(fresh?.suggestedServeAt)safelyPatch(m=>({...m,serveAt:formatLocalDateTime(fresh.suggestedServeAt!,Intl.DateTimeFormat().resolvedOptions().timeZone)}));}}/>}
           {timeline.length>0 && !methodReview && <BeerEstimator meal={meal} timeline={timeline} projection={projection}/>}
           <section className={"workspace-overview"+(recipeFirst&&methodReview?" reviewing-method":"")} aria-label="Cook overview">
             <div className="workspace-heading">
