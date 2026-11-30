@@ -21,6 +21,7 @@ import { equipmentWarnings } from "@/domain/schedule";
 import { addStep, cookTimeline, stepTimingWarnings, setStepDuration, editStep, moveStep, recordEvent, removeStep, updateTaskNote, startCookSession, addDishToMeal,correctActivityBoundary,finishSuppressedHolding } from "@/domain/cookState";
 import type { CookEventKind, ExtendedMeal } from "@/domain/cookState";
 import BeerEstimator from '@/components/Beerometer';
+import DishActivitySummary from '@/components/DishActivitySummary';
 import SharePlanButton from '@/components/SharePlanButton';
 import TurkeyPreparation from "@/components/TurkeyPreparation";
 import BrisketPlanner from "@/components/BrisketPlanner";
@@ -259,8 +260,8 @@ function CookExperience() {
   const remaining = meal ? cookingTasks.filter(task => !meal.completed[task.id]&&!actionRecorded(forecasts[task.id])) : [];
   const phaseWaiting=!!meal?.phasePlan&&!remaining.length&&(projection?.remaining===null||(projection?.remaining??0)>0);
   const focus = cookingFocus(timeline,meal?.completed??{},clockNow);
-  const guidance=guidedCookingSteps(cookingTasks,meal?.completed??{},guidedTaskId,meal?.phasePlan?forecasts:undefined);
-  const footerTask=guidedCookingSteps(cookingTasks,meal?.completed??{},null,meal?.phasePlan?forecasts:undefined).current;
+  const guidance=guidedCookingSteps(cookingTasks,meal?.completed??{},guidedTaskId,meal?.phasePlan?forecasts:undefined,{now:clockNow,plan:livePhasePlan,phases:projection?.phases});
+  const footerTask=guidedCookingSteps(cookingTasks,meal?.completed??{},null,meal?.phasePlan?forecasts:undefined,{now:clockNow,plan:livePhasePlan,phases:projection?.phases}).current;
   useEffect(()=>{
     if(view==='cooking'&&meal?.phasePlan&&!meal.phasePlan.activityVersion)patch(m=>upgradeActivityLinks(m));
   },[view,meal?.id,meal?.phasePlan?.activityVersion,patch]);
@@ -666,6 +667,7 @@ function CookExperience() {
             <div><h2>{meal.name || "Your cook"}</h2><p className="cook-target">{meal.phasePlan?'Serving target':'Original target'} {when(meal.serveAt || null)} · {meal.dishes.length} {meal.dishes.length===1?"dish":"dishes"}</p></div>
           </section>
           <BeerEstimator meal={meal} timeline={timeline} projection={projection}/>
+          <DishActivitySummary meal={meal} tasks={timeline} phases={projection?.phases}/>
           <div className="cook-layout">
             <section className="panel active-cook-panel">
               {remaining.length>0&&<><div className="progress-heading"><strong>{complete} of {progressTasks.length} steps done</strong></div>

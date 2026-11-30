@@ -364,3 +364,15 @@ all prior events remain unchanged. Desktop/mobile Chromium run locally; the new
 spec, holding handoff and guided native meal are explicitly included in iPhone
 WebKit CI. Stored forecast-window validation rejects malformed metadata and accepts
 old plans without it. Existing archive, recipe and account ownership coverage remains.
+
+### #173 Cooking guidance and compact multi-dish awareness
+
+`cooking-guidance-173.spec.ts` covers the sanitized production-derived Thanksgiving
+recipe structure with synthetic events, holding/preheating awareness, readiness
+then frying without ending oven holding, reload, Home, unrecorded rest, a quiet
+single-dish view, concurrent wings activities and three dishes with duplicate/long
+names. Included in desktop/mobile Chromium and iPhone WebKit projects. Unit
+regressions pin the production-code timing baseline, eligibility, stable ties,
+readiness, unknown/ended phases, stage counts and read-only behavior. Existing
+parallel-cooking, history, account and offline journeys remain mandatory. Local
+system Chromium is not pinned-browser or physical iPhone certification.

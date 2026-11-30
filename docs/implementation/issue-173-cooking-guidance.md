@@ -1,0 +1,97 @@
+# #173 Cooking Mode guidance and compact dish status
+
+## Scope and baseline
+
+Branch starts from PR #175's documentation branch, verified to contain only
+AGENTS.md and docs/work-queue.md and zero commits behind dev. Application baseline
+is release #171, `f34998a`. No scheduler, template, persistence, schema or hosted
+writes are part of this feature.
+
+Read-only production inspection identified the completed two-turkey meal with a
+3 PM target. Only method/timing fields were read for fixture construction, without
+exporting account/session IDs, notes, auth or raw snapshots. The archived oven
+method uses 22 lb, 270 minutes roasting, 60 minutes rest, 14-hour brine and
+2.25-hour drying; this supersedes an earlier observational 19 lb description for
+fixture purposes. The fryer method has 60-minute oil preheat, explicit oil-ready,
+76-minute fry, interim reading, removal, 20-minute rest/end and 10-minute carving.
+The archived recipe hides initial fryer prep and draining; those choices remain.
+
+`tests/fixtures/thanksgiving173.ts` recreates relevant ordered recipe actions,
+durations and activity boundaries with fresh synthetic identifiers, a shifted
+calendar and deliberately synthetic events. Instruction prose is shortened; this
+is not a byte-for-byte account replay. A separate variant leaves a roasting
+checkpoint unchecked to reproduce guidance friction while holding is recorded.
+Another leaves rest unrecorded. Neither invents physical rest from the clock.
+The owner's reported **3:15 PM dinner** is context, never an expected forecast or
+fabricated event. The stored archive finish is later and is not dinner time.
+
+Before selector implementation, the new regression failed on production code:
+expected `fryer:step-6`, received `oven:baste`. The baseline snapshot passes in an
+isolated `f34998a` worktree; the guide regression fails there as expected.
+
+## Cause and implementation
+
+The old shared selector sorts unfinished forecast starts without checking authored
+activity eligibility or distinguishing stale checkpoints from current work. An
+unchecked basting checkpoint can therefore monopolize guidance after roasting
+ended. The existing actual-start suppression already works and is retained.
+
+The selector accepts existing phase plan/replay plus the shared display clock.
+It respects authored prior-activity/readiness gates and ranks due reliable manual
+work or due active interventions ahead of future work. Conditional checks remain
+conditions, including when an activity overruns. Ended-activity checkpoints yield
+priority but remain accessible. Stable chronological ties and selected-step view
+state remain intact. Home passes the same context; no second selection algorithm.
+
+The new read-only `DishActivitySummary` uses existing projected actual boundaries
+and stage formatter. It appears only in multi-dish Cooking Mode, between the
+Beerometer and checklist. All concurrent stages/counts remain visible. No events,
+new status storage or schedule changes are introduced.
+
+## Scheduling comparison
+
+`tests/__snapshots__/thanksgiving173.test.ts.snap` was captured before selection
+changes and is retained unchanged. Identical fixtures, clock and events compare
+planning outputs, full chronological task fields (excluding instruction prose),
+per-task forecast starts/finishes, whole-meal projection, activity relationships
+and events for recorded and unrecorded rest variants. The same snapshot passes
+against `f34998a` and the feature.
+
+| Synthetic recorded-rest case at 1:36 PM ET | Before | After |
+| --- | --- | --- |
+| Original serving target | 3 PM | 3 PM |
+| Oven recorded roasting start | 9:30 AM | 9:30 AM |
+| Oven recorded Holding start | 1:17 PM | 1:17 PM |
+| Oven estimated Holding end | 2:17 PM | 2:17 PM |
+| Fryer recorded preheat start | 12:14 PM | 12:14 PM |
+| Oil-ready condition cue | 1:36 PM | 1:36 PM |
+| Earliest whole-meal serving bound | 3:22 PM | 3:22 PM |
+| Primary guide with stale roasting checkpoint | Oven basting | Fryer oil-ready |
+
+The uncertain `+` forecast remains uncertain before oil readiness is recorded.
+The complete snapshot, rather than this abbreviated table, is the automated
+comparison authority. This deliberately reproduces uncertainty rather than
+forcing the successful real-world dinner time into the estimator.
+
+## Review evidence and acceptance
+
+Before/after desktop and 375px phone images are in
+`docs/screenshots/issue-173/`. Baseline images come from the isolated release
+checkout with identical fixture/clock. The summary uses normal page flow; the
+Beerometer and sticky guide retain their existing presentation.
+
+Owner acceptance:
+1. Open the feature preview and use a development/guest meal with two dishes.
+2. Record oven Holding and fryer Preheating. Confirm both statuses are visible
+   beneath the Beerometer and oil-ready is the guide's relevant action.
+3. Confirm oil-ready, then begin frying. Oven Holding must keep running. Reload
+   and resume; the same actual states remain.
+4. Inspect another checklist row or record repeated readings. The guide remains
+   meal-wide; readings alone never confirm readiness.
+5. Try single-dish cooking and a narrow phone. No extra summary for one dish;
+   long multi-dish names/stages wrap without horizontal scrolling.
+
+Exact tested SHA, final local/CI results and verified Cloudflare deployment URL
+are recorded in the feature PR. Local pinned-browser downloads returned HTTP 403;
+local system Chromium checks supplement, not replace, required pinned-browser CI
+and iPhone WebKit/account/offline validation. No production changes are authorized.

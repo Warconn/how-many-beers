@@ -15,10 +15,10 @@ it('prioritizes the due oil-ready intervention over an unchecked checkpoint in e
  const meal=thanksgivingCook();delete meal.completed['oven:baste'];meal.events=meal.events?.filter(e=>e.taskId!=='oven:baste');
  const tasks=cookTimeline(meal),p=cookProjection(meal,tasks,thanksgivingClock);
 
- expect(guidedCookingSteps(tasks,meal.completed,null,p.forecasts).current?.id).toBe('fryer:step-6');
+ expect(guidedCookingSteps(tasks,meal.completed,null,p.forecasts,{now:thanksgivingClock,plan:meal.phasePlan,phases:p.phases}).current?.id).toBe('fryer:step-6');
 });
 it('keeps an unrecorded rest reachable while surfacing the active fryer intervention',()=>{
  const meal=thanksgivingCook(false),tasks=cookTimeline(meal),p=cookProjection(meal,tasks,thanksgivingClock);
- expect(guidedCookingSteps(tasks,meal.completed,null,p.forecasts).current?.id).toBe('fryer:step-6');
+ expect(guidedCookingSteps(tasks,meal.completed,null,p.forecasts,{now:thanksgivingClock,plan:meal.phasePlan,phases:p.phases}).current?.id).toBe('fryer:step-6');
  expect(tasks.some(t=>t.id==='oven:rest')).toBe(true);
 });
