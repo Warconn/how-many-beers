@@ -1,147 +1,37 @@
 # Work queue
 
-## Current authorized work: #3 Parallel Cooking
+Last owner-approved reconciliation: November 29, 2026. The live GitHub issues define acceptance criteria; this file defines the authorized sequence. Old queue/merge authorizations are not current. See [AGENTS.md](../AGENTS.md) for standing engineering and release rules.
 
-The November 16 owner brief and subsequent architecture approval supersede the
-earlier #3 design-only hold. Deliver independent physical activity boundaries,
-repeatable observations, automatic recipe suggestions/corrections and inline
-status in the existing Cooking Mode. Preserve Beerometer, chronological checklist,
-global footer, actual history, recipe snapshots and account ownership. Use isolated
-synthetic acceptance fixtures. Prepare a feature PR to dev for product review;
-no automatic merge, hosted database change or production deployment. Full resource
-optimization and the production-release regression remain later work.
-See [implementation and acceptance evidence](implementation/issue-3-parallel-cooking.md).
-The completed smaller-ticket queue below remains historical context.
+## Now: #173 only — approved Cooking Mode Option B
 
-## Current approved queue: #162 then #161
+[Issue #173](https://github.com/Warconn/how-many-beers/issues/173) is the sole approved feature implementation. Production release [#171](https://github.com/Warconn/how-many-beers/pull/171), commit `f34998a`, is the known baseline. Dev was synchronized to that code before this docs-only change.
 
-#162 delivered through PR #163 at `385331f`: word quantities require a separator
-before units; numeric shorthand and ambiguity protections remain. #161 uses the
-existing detail component and one native activity disclosure; its PR records final
-CI and screenshot evidence. Stop after that verified dev merge.
+The Thanksgiving meal was successful: owner reports dinner served at 3:15 PM against a 3:00 PM target, with good timing/coordination across oven and deep-fried turkeys. The reported friction was step guidance. Do not redesign or retune scheduling, durations, dependencies or projections.
 
-Owner authorizes two small, separate, verified dev PRs and merges: word/unit
-separation in recipe duration parsing, then a collapsed Recorded activity section
-in Past cook details. Preserve ambiguity handling and archived data. No full
-production regression, #3/#150, hosted/schema or main changes. Stop after both.
-Shared-list #159 is delivered through PR #160 at `82963de`.
+1. **Baseline first.** Read the current implementation and existing tests. If needed, inspect only the intended completed production cook read-only, using approved access. Derive a sanitized synthetic fixture from relevant step sequence, durations, dependencies and activity boundaries, without private notes/IDs or raw account records. If access is unavailable, report the limitation and use existing synthetic fixtures; don't claim production-derived coverage. Capture deterministic baseline planning, chronology, per-dish planned times, activity transitions and whole-meal projections at identical clock/inputs/events. Separate reported dinner time from recorded click times.
+2. **Reproduce.** Demonstrate the actual next-action problem in a synthetic two-turkey scenario, including recorded Holding and unrecorded rest-start variants.
+3. **Implement approved Option B.** Improve canonical meal-wide eligible manual action priority; add compact read-only status rows under the Beerometer for multi-dish cooks only. Reuse the existing selector and activity data. Preserve flat chronological checklist, sticky checkbox, Beerometer, readiness gates, one-dish layout, multiple concurrent activities and repeatable observations. No tabs, new dashboard, duplicate scheduler or new persisted state.
+4. **Validate.** Show schedule outputs unchanged before/after, except intended guidance selection. Exercise synthetic Thanksgiving, brisket, wings and brats; focused unit/browser regressions, desktop/mobile Chromium, iPhone WebKit via existing required CI, reload, Home and archive/account preservation. Inspect before/after phone and desktop screenshots. Use risk-based tests; full release suite belongs at later dev-to-main gate. Do not weaken coverage.
+5. **Stop for review.** Feature PR targeting dev, actual Cloudflare preview URL, exact tested SHA, tests/results/limitations and short acceptance script. No automatic merge or production release, database migration, or hosted writes. If an unrelated scheduler bug is discovered, report separately rather than fixing it under #173.
 
-## Current owner refinement: shared library cards (#159)
+## Next: separate review / discovery, not authorized to implement
 
-Owner requests matching compact My recipes/Past cooks cards and contextual trash.
-Implement on an isolated feature branch and PR to dev for preview/review; no
-automatic merge is authorized for this follow-up. Shared list/header presentation
-preserves existing confirmation, data and account boundaries. #3/#138/#139/#150
-remain on hold. The prior four-item dev queue below is delivered, including #145
-through PR #158 at `2db8e93`; #153 still awaits final physical cooking inputs.
+- [#174](https://github.com/Warconn/how-many-beers/issues/174): post-cook actual-time corrections; assess existing append-only corrections and completed-session guards. No history mutation or schema work in #173.
+- [#150](https://github.com/Warconn/how-many-beers/issues/150): targeted wings template timing/checkpoint/finish validation; v2 activity boundaries already shipped. Keep separate from #173.
 
-## Approved dev queue (November 15, 2026)
+## Hold and future roadmap
 
-Production release #151 is owner-verified stable. Dev contains the same production
-code. Implement and merge focused, green PRs to dev in this order:
-#152 Past cooks attribution/spacing → #154 step editor → #153 reusable fried turkey
-→ #145 Home next action. Production remains unchanged. #3, #138, #139 and #150
-are on hold; do not resume them as part of this queue.
+- #138 timing control UX on hold pending a concrete need; preserve successful scheduling.
+- #169 visual meal-share card (text sharing delivered); #11 optional timers/reminders; #6 personalized cooking intelligence; #46 free/Plus discovery (all accounts free now).
+- #67 social login; #2 URL import then #9 photo/PDF; #13 voice; #135 community recipes; #70 concurrent editing; #105 account/offline safeguards (revisit before broader launch or on concrete risk).
+- Advanced resource/dependency optimization is unapproved future discovery, not missing core parallel cooking. Revisit only on reproduced evidence.
 
-#152 delivered through PR #155, merged to dev at `ad8ce83` after all required CI
-and desktop/mobile/iPhone screenshot review. Display archived attribution using stable IDs from
-that cook's archived timeline only; preserve event sequence, values and timestamps.
-Past cooks card actions use a compact 12px gap and retain 44px targets. Verification
-passed in the issue PR. No schema or stored history changes.
+## Delivered / closed
 
-#154 delivered through PR #156 at `fc9d599`, with all required CI and reviewed
-planning/recipe iPhone screenshots. Flat planning step fields with Start time/Duration together,
-compact actions, override-only reset and human duration units. Recipe authoring
-keeps dish equipment and removes per-step settings. Hidden metadata survives
-unrelated edits and validated recipe round trips. No persistence, scheduler or
-schema change.
+- #3 core parallel activities, repeatable observations, activity detection and chronological guidance delivered in #167/#171. See [implementation notes](implementation/issue-3-parallel-cooking.md).
+- #168 planning simplification and #169 text sharing delivered in #170/#171; #172 reconciled full release browser coverage without weakening assertions.
+- #153 fried-turkey import method, #145 Home next action, #154 minimal editor, #152 history attribution, #159 library parity, #161 past-cook details, #162 duration parsing shipped in prior releases.
+- #139 closed following prior stabilization, not a fresh browser certification; reopen only for reproduced loading/persistence friction. #71 closed after delivered CI improvements; reopen only for measured bottleneck, never to remove coverage.
+- #114 personal recipe save/reuse/recovery delivered; see [recipe handoff](implementation/issue-114-handoff.md).
 
-#153 delivered through PR #157 at `9e4cc27`, after required CI, real PostgreSQL
-and desktop/mobile/iPhone review. Downloadable, owner-importable Deep-fried turkey
-method through the existing upload/review/save path. Separate electric-fryer
-equipment, editable 60-minute owner-specific preheat allowance and unknown frying
-duration. Real local PostgreSQL validates the exact shared JSON. Owner inputs are
-19–20 lb per bird provisionally, November 22 at 3 PM local; model capacity remains
-unconfirmed, so no final Thanksgiving schedule. See [review/import instructions](recipes/deep-fried-turkey.md).
-
-#145 implementation: compact read-only Next up in the existing active-cook Home
-card, preserving Continue / View / Cancel layout. Canonical guidance/projections
-supply ordering and times; conditional/uncertain work stays neutral. Completion,
-reopen, edits, resume, simultaneous steps and passive waiting are covered, with
-one existing page clock and no additional timer/service or persistence field.
-Exact CI/merge evidence is in the issue PR. #3 remains a separately authorized next
-phase; #138/#139/#150 remain on hold. Full regression remains the release gate.
-
-## Delivered: rejected personal-recipe save recovery
-
-PR #134 merged into dev at `58119a2` after owner acceptance. The earlier
-pre-merge statuses below are historical. Dev subsequently rejected recipe writes
-with HTTP 400; the owner has since confirmed the November 13 validator upgrade restored writes.
-PR #140 merged the separate library-read recovery into dev at `3e3f35a`.
-A confirmed secondary defect let a rejected pending write prevent reading the
-recipe library. The feature follow-up reads saved recipes even when replay fails,
-retains the exact protected operation, and reports the pending failure. No hosted
-changes, schema changes, or automatic merges. Regression coverage includes rejected
-write recovery and a synthetic older brisket Cook Again → recipe save journey;
-the latter does not substitute for verifying the hosted backend.
-
-## Historical #114 implementation notes (delivered)
-
-Pre-dev acceptance follow-up: remove the header-library Add your own recipe
-shortcut, which reused meal planning. Keep the working Add dish text/upload box.
-Independent recipe creation from management is deferred; there is no misleading
-creation action in the current library. No schema/persistence change or merge.
-
-
-Owner accepted the recipe editing/choosing/saving behavior and requested one entry
-correction: Add dish → My recipes is an inline grid using the template boxes,
-including Add your own recipe. Full library management stays in header navigation.
-The correction adds no persistence/schema changes. Manual acceptance and automated
-coverage are mapped in [recipe regression instructions](recipes/manual-regression.md).
-Current exact-head verification and feature URL are tracked in PR #134.
-
-
-November 14 approved follow-up is implemented for verification on #134: source
-identity survives first save/reuse, changed meal methods update the same original
-or create a distinctly named copy, and unchanged/date-only methods hide saves.
-Controls moved below the step list; Add dish is Choose a template / My recipes,
-with existing text/file creation in the library. Legacy links require explicit
-selection; lost replies and stale revisions preserve independent snapshots.
-No hosted changes or automatic merges. Final exact-head CI and owner review remain
-required; see the implementation checkpoint for verification progress.
-
-
-Release #132 (`ae12d36`) is deployed and owner-accepted. #61/#83/#103/#118 are
-closed. Both November 5 production migrations and Browns Brisket import are
-complete; do not rerun them. #117/#119/#121/#123–#127 shipped with that release.
-
-The owner authorized phased #114 implementation. Phase 1 established the shared
-recipe/meal contract candidate. Phase 2a adds tested native dish adapters for all
-built-ins and plain custom/text methods. Phase 2b supports whole-review overrides,
-hidden/custom steps and ordering with dates/history in a separate context.
-Phase 2c adds in-memory meal/history/saved-plan compatibility adapters, preserving
-serving metadata, execution and archived timelines. Follow the
-[checkpoint](implementation/issue-114-handoff.md) for exact progress and next step.
-Phase 3/4 now implement additive recipe storage and the minimal library UI on the
-feature branch. Isolated SQL and focused Chromium checks pass; final full CI and
-WebKit review are pending. Hosted saving needs the owner-reviewed development
-migrations in [rollout notes](recipes/rollout.md). The agent has applied neither
-remotely; the development project may already have November 11 installed.
-November 13 adds a validator-only upgrade, without rewriting applied migrations.
-Owner refinements include open-step Save changes/new coverage, a dedicated library,
-a coherent footer with primary plus visible secondary save decisions, top
-Back/Cancel, recipe-only authoring and a compact equipment checklist without Done.
-The complete reset proposal was owner-approved after rejecting the earlier
-Recipe actions disclosure and stacked-selector implementation. Selected-dish saving is direct; exact oil-before-check
-reordering and optional-meal-metadata extraction have regression coverage. The wings conversion failure is reproduced and fixed: native sequence compilation
-now retains its implicit rest row when mapping edited/reordered method references.
-Failing-before domain/UI regressions cover both save paths. Open-step saving is
-also covered independently.
-Production #137 backward planning is included on the feature branch. No automatic merge or
-hosted changes. Add to meal remains primary; saving a recipe is explicit and
-independent, deletion retained, and existing cook/history behavior preserved.
-
-## Later
-
-#3 resource optimization, #11 notifications, #2 URL extraction, photo/PDF import,
-paid/social features and advanced synchronization remain deferred.
+Previous detailed queues, acceptance history and rollout notes are preserved at [f34998a](https://github.com/Warconn/how-many-beers/blob/f34998a8e6a6ddcf3ddf3be1a5f5a9b641ca5b50/docs/work-queue.md). No older authorization should trigger new development, merge or deployment.

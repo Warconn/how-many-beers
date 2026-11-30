@@ -640,6 +640,8 @@ test('signed-in meal-first planning preserves serving time through cancel and re
 });
 
 test('imported duration edits save and reload without changing another dish or history',async({page,context},info)=>{
+ // Keep the historical November 26 plan ahead of the browser clock; retain exact timing assertions.
+ await page.clock.install({time:new Date('2026-11-25T12:00:00Z')});
  const remote=server();await remote.attach(context);await signIn(page);
  await page.getByRole('button',{name:/Plan a cook/}).click();await page.getByRole('button',{name:'Choose a template',exact:true}).click();await page.getByRole('button',{name:'Add grilled beer-bath brats',exact:true}).click();await page.getByRole('button',{name:'Add to meal',exact:true}).click();
  // Add is an acknowledged critical save. fill() can bypass inert in WebKit;
@@ -671,6 +673,8 @@ test('guest imported durations produce a plan without persisting a trial cook',a
 });
 
 test('extracted recipe times save to an account without duration re-entry',async({page,context})=>{
+ // Keep the historical November 26 plan ahead of the browser clock; retain exact timing assertions.
+ await page.clock.install({time:new Date('2026-11-25T12:00:00Z')});
  const remote=server();remote.state.history=archiveCook({...newMeal(),dishes:[createDish('brisket')]},emptyHistory(),'Keep original history','2026-10-28T23:00Z').cooks.map(c=>({...c,serveInstant:c.meal.serveAt}));await remote.attach(context);await signIn(page);
  await page.getByRole('button',{name:/Plan a cook/}).click();await page.getByRole('button',{name:'Choose a template',exact:true}).click();await page.getByRole('button',{name:'Add grilled beer-bath brats',exact:true}).click();await page.getByRole('button',{name:'Add to meal',exact:true}).click();await page.getByLabel('Serve date and time').fill('2026-11-26T00:05');await expect(page.getByRole('status',{name:'Cook saved',exact:true})).toBeVisible();
  const other=JSON.stringify((remote.state.active as {meal:{dishes:unknown[]}}).meal.dishes[0]),history=JSON.stringify(remote.state.history);

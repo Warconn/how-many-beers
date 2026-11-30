@@ -398,13 +398,17 @@ footer .build-version{float:right;margin-left:16px;font-family:ui-monospace,SFMo
 .plan-notes .warning{margin:0 0 8px}
 .plan-notes .timing-guidance{margin:0;line-height:1.5}
 .guided-main>.checklist-preview{margin:0}
-.plan-share{margin:-7px 0 3px;padding:0 2px}
-.plan-share-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.plan-share-actions>.button{min-height:44px;margin:0}
-.plan-share-actions>.link{min-height:44px;padding:8px}
-.plan-share>p{margin:4px 0 0}
-.plan-share textarea{margin-top:10px;min-height:150px;white-space:pre-wrap}
-@media(max-width:600px){.plan-share-actions>.button{flex:1}}
+/* Sharing belongs to the whole-meal header; copy is a fallback inside sharing. */
+.serving-plan-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.plan-share-trigger{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px;white-space:nowrap}
+.plan-share-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);color:var(--ink)}
+.plan-share-dialog::backdrop{background:rgba(34,33,30,.35)}
+.plan-share-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plan-share-dialog-heading h2{margin:0;font-size:20px}
+.plan-share-close{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}
+.plan-share-dialog textarea{font-size:16px;white-space:pre-wrap}
+@media(max-width:600px){.serving-plan-heading{flex-wrap:wrap;gap:4px 8px}.serving-plan-heading > h2{flex-basis:180px}.serving-plan-actions{margin-left:auto}}
+
 @media(max-width:600px){.cook-action-controls{gap:2px;flex-direction:column;align-items:stretch}.cook-action-controls .cook-action-button{width:100%}.cook-action-controls .review-checklist-button{align-self:center}}
 
 /* Shared step editor, reached from the dish or the chronological Live Schedule. */
@@ -647,7 +651,7 @@ main:has(.storage-alert) .guided-step .cook-task{scroll-margin-top:200px}
 
 /* #109: the target stays compact and editable before and after recipe review. */
 .serving-plan {padding:20px;margin-bottom:20px;}
-.serving-plan h2 {font-size:1.35rem;margin:0 0 16px;line-height:1.25;}
+.serving-plan-heading > h2 {font-size:1.35rem;margin:0 0 16px;line-height:1.25;}
 .serving-plan-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}
 .serving-plan-fields label {color:var(--ink,#292720);margin:0 0 6px;}
 .serving-plan-fields input {width:100%;min-width:0;min-height:44px;}
@@ -655,7 +659,7 @@ main:has(.storage-alert) .guided-step .cook-task{scroll-margin-top:200px}
 .planning-readiness time {font-weight:700;white-space:nowrap;}
 .planning-readiness small {color:var(--muted,#6b655c);white-space:nowrap;}
 .planning-readiness .button {min-height:44px;margin:0;}
-@media(max-width:600px){.serving-plan {padding:16px;}.serving-plan-fields {grid-template-columns:minmax(0,1fr);gap:10px;}.serving-plan h2 {font-size:1.2rem;margin-bottom:12px;}}
+@media(max-width:600px){.serving-plan {padding:16px;}.serving-plan-fields {grid-template-columns:minmax(0,1fr);gap:10px;}.serving-plan-heading > h2 {font-size:1.2rem;margin-bottom:12px;}}
 
 .planning-timing p {margin:0;line-height:1.5;}
 .planning-timing p+p {margin-top:4px;}
@@ -671,7 +675,7 @@ main:has(.storage-alert) .guided-step .cook-task{scroll-margin-top:200px}
 /* Upcoming plans use a direct, quiet retained-discard action. */
 .upcoming-cook-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .serving-plan-heading,.upcoming-plan-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.serving-plan-heading h2,.upcoming-plan-heading h4{flex:1;min-width:0}
+.serving-plan-heading > h2,.upcoming-plan-heading h4{flex:1;min-width:0}
 button.plan-trash{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;min-height:44px;padding:10px;border:0;background:transparent;color:var(--muted)}
 button.plan-trash:hover{color:var(--accent-dark);background:var(--surface-warm,#f6eee8)}
 

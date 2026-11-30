@@ -1,35 +1,37 @@
 'use client';
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import type {Meal,PlannedTask} from '@/domain/meal';
 import {formatMealPlanForShare} from '@/domain/sharePlan';
+import Icon from './Icon';
 
 export default function SharePlanButton({meal,timeline}:{meal:Meal;timeline:PlannedTask[]}){
- const [notice,setNotice]=useState('');
- const [manual,setManual]=useState(false);
- const text=()=>formatMealPlanForShare(meal,timeline,Date.now());
+ const dialog=useRef<HTMLDialogElement>(null),preview=useRef<HTMLTextAreaElement>(null);
+ const [notice,setNotice]=useState(''),[snapshot,setSnapshot]=useState('');
+ const fallback=(text:string)=>{setSnapshot(text);setNotice('');dialog.current?.showModal();};
  const copy=async()=>{
-  try {
+  try{
    if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
-   await navigator.clipboard.writeText(text());
-   setNotice('Plan copied. Ready to text!');
-   setManual(false);
-  } catch {
-   setManual(true);setNotice('Select and copy your plan below.');
+   await navigator.clipboard.writeText(snapshot);setNotice('Plan copied. Ready to text!');
+  }catch{
+   setNotice('Select and copy your plan below.');preview.current?.focus();preview.current?.select();
   }
  };
  const share=async()=>{
+  const text=formatMealPlanForShare(meal,timeline,Date.now());
   if(typeof navigator.share==='function'){
-   try{await navigator.share({title:meal.name||'How Many Beers? meal plan',text:text()});setNotice('');return;}
-   catch(error){if(error instanceof Error&&error.name==='AbortError')return;}
+   try{await navigator.share({title:meal.name||'How Many Beers? meal plan',text});return;}
+   catch(error){if(error&&typeof error==='object'&&'name' in error&&error.name==='AbortError')return;}
   }
-  await copy();
+  fallback(text);
  };
- return <div className="plan-share" aria-label="Share meal plan">
-  <div className="plan-share-actions">
-   <button type="button" className="button secondary" onClick={()=>void share()}>Share plan</button>
-   <button type="button" className="link" onClick={()=>void copy()}>Copy text</button>
-  </div>
-  {notice&&<p role="status" className="muted small">{notice}</p>}
-  {manual&&<textarea aria-label="Plan text for manual copy" readOnly rows={7} value={text()}/>}
+ return <div className="plan-share">
+  <button type="button" className="link plan-share-trigger" onClick={()=>void share()}><Icon name="share"/>Share plan</button>
+  <dialog ref={dialog} className="plan-share-dialog" aria-labelledby="share-plan-title">
+   <div className="plan-share-dialog-heading"><h2 id="share-plan-title">Share plan</h2><button type="button" className="link plan-share-close" aria-label="Close sharing" onClick={()=>dialog.current?.close()}><Icon name="close"/></button></div>
+   <p className="muted">Copy this snapshot into a message. Your plan stays unchanged.</p>
+   <textarea ref={preview} aria-label="Plan text for manual copy" readOnly rows={8} value={snapshot}/>
+   <button type="button" className="button primary" onClick={()=>void copy()}>Copy plan text</button>
+   {notice&&<p role="status" className="muted small">{notice}</p>}
+  </dialog>
  </div>;
 }
