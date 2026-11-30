@@ -39,8 +39,24 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: thanksgiving-walkthrough-${{ github.event.pull_request.head.sha || github.sha }}
+          name: thanksgiving-desktop-chromium-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
-            test-results/
-            playwright-report/
+            test-results/*-desktop-chromium/
+            test-results/tested-commit.txt
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thanksgiving-mobile-chromium-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            test-results/*-mobile-chromium/
+            test-results/tested-commit.txt
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thanksgiving-live-timing-iphone-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            test-results/*-live-timing-iphone/
+            test-results/tested-commit.txt
           retention-days: 14

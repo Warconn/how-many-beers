@@ -212,5 +212,6 @@ WebKit. For owner review, apply the `record-thanksgiving-walkthrough` label to
 its feature PR. The separate optional workflow reuses the pinned browser image,
 standard Playwright config and same spec with `HMB_RECORD_WALKTHROUGH=1`; it keeps
 successful videos, traces, timing JSON and screenshots plus `tested-commit.txt`
-for 14 days. Reapply the label after later commits to record the new head. It does
+in separate device artifacts for 14 days (without duplicating media inside an
+HTML report). Reapply the label after later commits to record the new head. It does
 not run on every synchronize event, replace checks or alter aggregate release gates.
