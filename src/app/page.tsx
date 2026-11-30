@@ -27,7 +27,7 @@ import TurkeyPreparation from "@/components/TurkeyPreparation";
 import BrisketPlanner from "@/components/BrisketPlanner";
 import PlannedCookStart from "@/components/PlannedCookStart";
 import CookingChecklist from "@/components/CookingChecklist";
-import { cookingFocus, guidedCookingSteps, actionRecorded } from "@/domain/cookingFocus";
+import { guidedCookingSteps, actionRecorded } from "@/domain/cookingFocus";
 import {cookingTitle} from "@/components/CookingStepSummary";
 import TaskRow from "@/components/TaskRow";
 import {physicalPhase} from "@/domain/physicalPhase";
@@ -259,7 +259,6 @@ function CookExperience() {
 
   const remaining = meal ? cookingTasks.filter(task => !meal.completed[task.id]&&!actionRecorded(forecasts[task.id])) : [];
   const phaseWaiting=!!meal?.phasePlan&&!remaining.length&&(projection?.remaining===null||(projection?.remaining??0)>0);
-  const focus = cookingFocus(timeline,meal?.completed??{},clockNow);
   const guidance=guidedCookingSteps(cookingTasks,meal?.completed??{},guidedTaskId,meal?.phasePlan?forecasts:undefined,{now:clockNow,plan:livePhasePlan,phases:projection?.phases});
   const footerTask=guidedCookingSteps(cookingTasks,meal?.completed??{},null,meal?.phasePlan?forecasts:undefined,{now:clockNow,plan:livePhasePlan,phases:projection?.phases}).current;
   useEffect(()=>{
@@ -694,11 +693,12 @@ function CookExperience() {
               </section>}
             </section>
             <section className="cook-sidebar" aria-label="Cooking tools"><details className="cook-extra-tools"><summary><Icon name="chevron-right" className="disclosure-icon"/>Cook details &amp; tools</summary>
-              <section className="panel cook-summary"><p className="eyebrow">ON THE MENU</p>{meal.dishes.map(d=><div className="menu-item" key={d.id}><strong>{d.name}</strong><span>{d.equipment}</span></div>)}<p className="muted small">{projection&&<>Session elapsed {formatDuration(Math.floor(projection.elapsed))}{projection.projected!==null?' · Projected total '+formatDuration(Math.round(projection.projected)):''}<br/></>}{focus.now.length} planned earlier · {focus.untimed.length} untimed</p></section>
+              <div className="cook-tools-content">
+              {projection&&<p className="muted small cook-session-timing">Session elapsed {formatDuration(Math.floor(projection.elapsed))}{projection.projected!==null?' · Projected total '+formatDuration(Math.round(projection.projected)):''}</p>}
               {warnings.length>0 && <section className="panel cook-warnings"><strong>Things to watch</strong>{warnings.map((w,i)=><p key={i}>{w}</p>)}</section>}
               <p className="muted small cook-safety-note">Use a food thermometer, verify doneness and monitor safe holding. The checklist cannot confirm readiness by time alone.</p>
-              <AddStepForm compact onAdd={addCustom} onDraftChange={setAddStepDraftOpen}/>{(remaining.length>0||!timeline.length||phaseWaiting)&&!showFinish&&<button id="finish-cook-trigger" type="button" className="button secondary" disabled={cookingDraftOpen||(!timeline.length&&!meal.dishes.length)} onClick={openFinishCook}>Finish cook early</button>}
-              {cookInProgress&&workspace.canCancel&&<p className="cancel-cook-entry"><button type="button" className="button secondary" disabled={cookingDraftOpen||workspace.locked} onClick={e=>{cancelTrigger.current=e.currentTarget;setShowCancel(true);}}>Cancel cook</button></p>}</details>
+              <AddStepForm compact onAdd={addCustom} onDraftChange={setAddStepDraftOpen}/><div className="cook-lifecycle-actions">{(remaining.length>0||!timeline.length||phaseWaiting)&&!showFinish&&<button id="finish-cook-trigger" type="button" className="button secondary" disabled={cookingDraftOpen||(!timeline.length&&!meal.dishes.length)} onClick={openFinishCook}>Finish cook early</button>}
+              {cookInProgress&&workspace.canCancel&&<span className="cancel-cook-entry"><button type="button" className="button secondary" disabled={cookingDraftOpen||workspace.locked} onClick={e=>{cancelTrigger.current=e.currentTarget;setShowCancel(true);}}>Cancel cook</button></span>}</div></div></details>
             </section>
           </div>
           {remaining.length>0&&<nav className="cook-guide-bar" aria-label="Cooking guide">
