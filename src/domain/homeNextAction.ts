@@ -21,7 +21,7 @@ export function homeNextAction(meal:Meal|null,tasks:PlannedTask[],projection:Coo
   const running=f?.physicalActive&&(meal.phasePlan?.actions[t.id]?.starts?.length||physicalStartedEvent(events,t.id));
   return !running;
  });
- const task=guidedCookingSteps(manual,meal.completed,null,meal.phasePlan?forecasts:undefined).current;
+ const task=guidedCookingSteps(manual,meal.completed,null,meal.phasePlan?forecasts:undefined,{now,plan:meal.phasePlan,phases:projection?.phases}).current;
  if(!task)return {kind:'waiting',cue:'Waiting for cooking progress.'};
  const f=forecasts[task.id];
  if(task.isCondition||f?.template?.kind==='checkpoint'||f?.status==='condition'){

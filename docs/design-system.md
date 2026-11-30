@@ -351,3 +351,27 @@ activity status. Corrections remain in Step details. Completed checkpoints show
 their completion timestamp instead of an overdue prompt; readings remain available.
 Use weekday, month and day for the combined schedule and target labels so different
 weeks cannot appear interchangeable. Keep the existing row and footer layouts.
+
+## Multi-dish Cooking Mode awareness (#173)
+
+Beneath the unchanged Beerometer, show a compact read-only definition list only
+when a cook has multiple dishes. Dish names align left and actual activity stages
+right, using existing 14px typography, muted status color and natural wrapping.
+No card, controls, jump links, progress indicators or extra fixed chrome. Multiple
+running stages remain visible; repeated stages include their count. Neutral cues
+are Not started, Between activities and Complete, based on recorded evidence.
+A clock estimate never creates a stage or completes an activity.
+
+The existing shared guide favors eligible due manual work. Unstarted downstream
+activities respect authored activity/readiness boundaries. Unchecked checkpoints
+from an ended activity yield priority to current work but remain reachable in the
+flat checklist. Explicitly previewing a step remains view state; the sticky guide
+and Home continue to select the canonical meal-wide action independently.
+
+### #173 acceptance refinements
+
+Name the activity interval beside a start action's estimate: for example,
+“Refrigerated drying estimate 2 hr 15 min.” Keep authored instructions and timing
+values unchanged. Expanded Cooking tools use one compact session-timing line,
+contextual warnings/safety guidance, Add step and adjacent Finish/Cancel actions.
+Do not repeat the dish menu or checklist counts inside a large tools card.

@@ -616,7 +616,7 @@ main:has(.storage-alert) .guided-step .cook-task{scroll-margin-top:200px}
 .task:not(.first-task) .task-actions{align-items:center}.compact-task .task-actions{margin:10px 0 0;padding-left:0;gap:8px}.compact-task .task-actions>button,.step-move-controls>button{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;min-width:44px;margin:0;padding:8px 12px}.step-move-controls{display:flex;align-items:center;gap:4px;margin-left:auto}.step-move-controls>span{font-size:11px;color:var(--muted);margin-right:4px}.task-actions .step-move-controls+button.step-remove{margin-left:4px}.compact-task .task-actions>button:first-child{font-weight:700;background:var(--accent-light);border-color:transparent}.inline-step-add{align-items:end;gap:8px}.inline-step-add label{grid-column:1/-1;margin:0}.inline-step-add .button{margin:0;min-height:44px}.dish-add-step{width:100%;min-height:44px}.step-editor input,.step-editor textarea{font-size:16px}
 @media(max-width:600px){.inline-step-add{grid-template-columns:1fr 1fr}.inline-step-add input{grid-column:1/-1}.step-editor .duration-controls{grid-template-columns:minmax(0,1fr) 100px}}
 
-.cooking-screen .cook-header{margin-bottom:12px}.cooking-screen .progress-heading{margin:0 0 10px}.cooking-screen .guided-step{margin-top:16px}.cooking-screen-complete{padding-bottom:40px}.cooking-screen .cook-sidebar{padding:0 4px}.cooking-screen .cook-extra-tools>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}.cooking-screen .cook-extra-tools>summary::before{content:"▸";margin-right:7px}.cooking-screen .cook-extra-tools[open]>summary::before{content:"▾"}
+.cooking-screen .cook-header{margin-bottom:12px}.cooking-screen .progress-heading{margin:0 0 10px}.cooking-screen .guided-step{margin-top:16px}.cooking-screen-complete{padding-bottom:40px}.cooking-screen .cook-sidebar{padding:0 4px}.cooking-screen .cook-extra-tools>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}
 
 .cooking-screen .cook-extra-tools>summary::-webkit-details-marker{display:none}
 
@@ -745,3 +745,11 @@ button.recipe-title-link:hover { color:var(--accent-dark); }
 .cook-loading-lines > div:nth-child(2) { width:75%; }
 .cook-loading-lines > div:nth-child(3) { width:50%; }
 .account-save-indicator[data-state="draft"] { color:var(--muted); }
+
+/* Compact read-only context between the meal meter and chronological checklist. */
+.dish-activity-summary { margin: 0 0 1rem; padding: 0; font-size: .875rem; }
+.dish-activity-summary > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; padding: .25rem 0; }
+.dish-activity-summary dt { overflow-wrap: anywhere; }
+.dish-activity-summary dd { margin: 0; text-align: right; color: var(--muted); overflow-wrap: anywhere; }
+
+.cook-tools-content{display:grid;gap:12px;padding:8px 0}.cook-tools-content>.cook-safety-note,.cook-tools-content>.cook-session-timing{margin:0}.cook-tools-content>.cook-warnings{margin:0;padding:12px}.cook-lifecycle-actions{display:flex;flex-wrap:wrap;gap:8px}.cook-lifecycle-actions .button,.cook-lifecycle-actions .cancel-cook-entry{margin:0}

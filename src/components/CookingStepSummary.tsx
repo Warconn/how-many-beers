@@ -1,7 +1,7 @@
 import type {PlannedTask} from '@/domain/meal';
 import type {StepForecast} from '@/domain/cookForecast';
 import {physicalPhase} from '@/domain/physicalPhase';
-import {formatDuration} from '@/domain/stepTiming';
+import {stepDurationLabel} from '@/domain/stepDurationLabel';
 import {stepTimingCue} from '@/domain/stepTimingCue';
 import StepForecastTime from './StepForecastTime';
 import type {LivePhase} from '@/domain/phaseForecast';
@@ -39,7 +39,7 @@ export default function CookingStepSummary({task,forecast,activePhase,now=Date.n
   <p className="cooking-step-when">{onEditTime&&stepTimingCue(task,forecast,now).label==='Planned start'?<button type="button" className="link planned-time-button" aria-label={'Change planned time: '+task.title} onClick={onEditTime}><StepForecastTime task={task} completedAt={completedAt} now={now} forecast={timing} part="start" simple/></button>:<><StepForecastTime task={task} completedAt={completedAt} now={now} forecast={timing} part="start" simple/>{onEditTime&&<button type="button" className="link edit-planned-time" onClick={onEditTime}>Change planned time</button>}</>}</p>
   {!condition&&instruction&&<p className="muted small">{instruction}</p>}
   {!condition&&task.title!=='Hold until serving'&&<p className="cooking-step-timing">
-    {minutes!=null&&<span>Estimated {formatDuration(minutes)}</span>}
+    {minutes!=null&&<span>{stepDurationLabel(task,minutes,activePhase)}</span>}
     {forecast?.finish&&forecast.status!=='overdue'?<StepForecastTime forecast={forecast} part="finish" simple/>:forecast?.status==='overdue'?<span>Estimate elapsed. Check progress.</span>:forecast?.status==='blocked'?<span>Waiting for the previous action</span>:minutes==null?<span>{task.id.endsWith(':serve')?'Serve when ready':'Time not estimated'}</span>:<span>Finish time not available</span>}
   </p>}
  </>;
