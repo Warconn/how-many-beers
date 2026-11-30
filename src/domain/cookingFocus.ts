@@ -37,7 +37,8 @@ export function guidedCookingSteps(tasks:PlannedTask[],completed:Record<string,s
     const action=context.plan.actions[t.id],phases=context.phases??[];
     const state=(id:string)=>phases.find(p=>p.id===id);
     // Explicit authored dependencies/readiness require observations, never a timer.
-    if(action?.starts?.some(id=>{const p=context.plan!.phases.find(p=>p.id===id);return p?.after&&!state(p.after)?.actualEnd;}))return false;
+    // A compound action may end its running predecessor while starting the next.
+    if(action?.starts?.some(id=>{const p=context.plan!.phases.find(p=>p.id===id);return p?.after&&!state(p.after)?.actualEnd&&!action.ends?.includes(p.after);}))return false;
     if(action?.ends?.some(id=>!state(id)?.actualStart))return false;
     if(action?.checkpoint&&!state(action.checkpoint.phaseId)?.actualStart)return false;
     const order=context.plan.order[t.dishId]??[],previous=order[order.indexOf(t.id)-1];

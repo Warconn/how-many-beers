@@ -1,9 +1,11 @@
 import {describe,it,expect} from 'vitest';
 import {thanksgivingCook,thanksgivingClock,thanksgivingAt} from './fixtures/thanksgiving173';
-import {cookTimeline,recordEvent} from '../src/domain/cookState';
+import {cookTimeline,recordEvent,startCookSession} from '../src/domain/cookState';
 import {cookProjection} from '../src/domain/cookProjection';
 import {guidedCookingSteps} from '../src/domain/cookingFocus';
 import {dishActivityStatuses} from '../src/domain/dishActivityStatuses';
+import {newMeal} from '../src/domain/meal';
+import {parseRecipeText} from '../src/domain/recipe';
 import {homeNextAction} from '../src/domain/homeNextAction';
 
 function view(meal=thanksgivingCook()){
@@ -64,4 +66,17 @@ describe('meal-wide manual guidance and actual status',()=>{
   expect(dishActivityStatuses(meal,v.tasks,phases)[0].status).toBe('Complete');
   expect(dishActivityStatuses(meal,v.tasks,v.projection.phases)[0].status).toBe('Preheating');
  });
+});
+
+it('allows an explicit compound roast-to-Holding handoff without waiting on itself',()=>{
+ const dish={...parseRecipeText('Seeds','Prepare (5 minutes)\nRoast (15 minutes)\nRemove seeds and leave to cool (10 minutes)'),id:'seeds'};
+ let meal=startCookSession({...newMeal(),id:'synthetic-seeds-173',serveAt:'2026-11-08T17:00:00Z',dishes:[dish]},'2026-11-08T15:55:00Z');
+ meal=recordEvent(meal,'seeds:step-1','completed','2026-11-08T16:00:00Z');
+ meal=recordEvent(meal,'seeds:step-2','completed','2026-11-08T16:00:00Z');
+ const now=Date.parse('2026-11-08T16:10:00Z'),tasks=cookTimeline(meal),p=cookProjection(meal,tasks,now);
+ expect(guidedCookingSteps(tasks,meal.completed,null,p.forecasts,{now,plan:meal.phasePlan,phases:p.phases}).current?.id).toBe('seeds:step-3');
+ const next=recordEvent(meal,'seeds:step-3','completed','2026-11-08T16:10:00Z');
+ const after=cookProjection(next,cookTimeline(next),now);
+ expect(after.phases?.find(p=>p.stage==='holding')?.active).toBe(true);
+ expect(after.phases?.find(p=>p.stage==='cooking')?.actualEnd).toBe('2026-11-08T16:10:00Z');
 });

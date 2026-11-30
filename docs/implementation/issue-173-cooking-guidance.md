@@ -95,3 +95,14 @@ Exact tested SHA, final local/CI results and verified Cloudflare deployment URL
 are recorded in the feature PR. Local pinned-browser downloads returned HTTP 403;
 local system Chromium checks supplement, not replace, required pinned-browser CI
 and iPhone WebKit/account/offline validation. No production changes are authorized.
+
+### Compound handoff regression found by required offline CI
+
+The first feature CI run caught a selector-only self-dependency: an authored
+Remove seeds and leave to cool action both ends roasting and starts Holding.
+Waiting for its predecessor to end before selecting that same end/start action
+made it unreachable in primary guidance. Eligibility now permits an action that
+explicitly ends its own running predecessor. Distinct readiness gates still need
+their own actual completion. A permanent unit test reproduces this failure and
+checks both resulting physical boundaries. Existing Android/iPhone offline tests
+and all their archive/event assertions remain unchanged.
