@@ -20,7 +20,9 @@ for initial navigation commit before asserting its redirect and unchanged save.
 ## Planning layout and sharing (#168 / #169)
 
 `planning-share.spec.ts` checks the reachable primary action, natural checklist
-scrolling, read-only native text share and reload. `sharePlan.test.ts` covers
+scrolling, header share placement, native sharing/cancellation, copy-dialog
+fallback and clipboard failure, dialog dismissal/focus, immutable text snapshots
+and reload on desktop/mobile Chromium and iPhone WebKit. `sharePlan.test.ts` covers
 chronological output, unknown times and whole-meal estimates. Account recipe
 journeys retain primary/secondary action hierarchy, open-step validation,
 Cancel and snapshot preservation in the new action bar. The extracted-timing
