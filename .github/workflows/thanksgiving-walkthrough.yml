@@ -1,0 +1,46 @@
+name: Thanksgiving review recording
+
+# An explicit review request, not an incremental PR/release requirement.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [dev]
+    types: [labeled]
+permissions:
+  contents: read
+jobs:
+  record:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'record-thanksgiving-walkthrough'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    env:
+      PLAYWRIGHT_IMAGE_VERSION: '1.64.1'
+      HMB_RECORD_WALKTHROUGH: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/check-playwright-runtime.mjs
+      - name: Record the existing browser journey on desktop, phone and iPhone WebKit
+        run: npx playwright test e2e/thanksgiving-walkthrough.spec.ts --workers=1
+      - name: Identify the exact checkout
+        if: always()
+        run: |
+          mkdir -p test-results
+          git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD > test-results/tested-commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thanksgiving-walkthrough-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14

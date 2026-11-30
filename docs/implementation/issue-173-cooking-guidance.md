@@ -116,3 +116,64 @@ rebases past preparation to now, while those tests still expect the original
 now install a November 25 browser clock before setup. Their exact timing,
 save/reload, other-dish and archive-integrity assertions remain unchanged. No
 planning or forecasting code was changed to accommodate expired fixture dates.
+
+## Owner acceptance refinements and recorded walkthrough
+
+The follow-up keeps the scheduler and the original equivalence snapshot unchanged.
+Activity duration copy now names authored refrigerated drying/brining/thawing
+intervals, so a long interval is not presented as the hands-on duration of its
+start instruction. Cooking tools retain one compact session-timing line, warnings,
+safety guidance, Add step and adjacent Finish/Cancel actions. The repeated menu,
+checklist counts, large summary panel and duplicate disclosure marker are removed.
+
+`e2e/thanksgiving-walkthrough.spec.ts` extends the same sanitized planning fixture.
+Only the initial plan is seeded, with no cooking events; every subsequent edit,
+start, checkbox, reading, completion and history navigation uses the real app UI.
+Playwright's existing paused clock advances between interactions. It covers an
+overnight 14-hour brine, 2h15 refrigerated dry, roasting, independent oil warming,
+explicit oil-ready gate, repeated temperatures, frying/resting, Home and reload,
+and completion to searchable Past cooks. No testing screen or simulator is added.
+
+The corrected owner report supplies three local-time anchors: fryer removal at
+2:50 PM (#174), carving from 3:10 PM (#174), and dinner at 3:15 PM (owner).
+Other event times are illustrative and synthetic, including oven hold boundaries.
+The owner said the oven left warming shortly after fryer removal but did not give
+an exact timestamp; this test does not invent a recovered warming-exit actual.
+The combined carve/serve checkbox is completed at 3:15, not relabeled as a carving
+start. The retained original target is 3 PM. Do not describe this as an exact replay
+of stored production click timestamps or a proof that the 3 PM target was met.
+The missed basting checkpoint remains unchecked when the cook is deliberately
+finished; the archive must preserve that gap rather than filling it in.
+
+Milestone timing JSON, screenshots and a synthetic archived snapshot are attached
+to the Playwright result. On an explicit review recording, videos and traces also
+retain successful runs. Set `HMB_RECORD_WALKTHROUGH=1` for a local run, or apply
+`record-thanksgiving-walkthrough` to the PR to request the optional review workflow.
+Remove/reapply the label for a fresh recording after a commit. Its artifact includes
+`tested-commit.txt`; the checkout is the exact PR head. Existing required browser,
+auth, account, offline and release gates are unchanged. Recordings are not a new
+incremental requirement and contain only the synthetic legacy cook, not accounts.
+
+The stale suggested-serving-time warning is investigated and fixed on a separate
+planning branch/PR; see `serving-suggestion-minute.md` there. It is not bundled into
+the #173 scheduler-equivalence claim.
+
+### Walkthrough forecast checkpoints (ET)
+
+These pinned expectations are from the unchanged scheduling calculation over the
+new UI-generated synthetic events, not forecasts forced to match dinner:
+
+| Clock / milestone | Whole-meal projection | Remaining |
+| --- | --- | --- |
+| 9:30 AM, roasting starts | 3:00 PM | 5h30 |
+| 1:32 PM, oil reading but readiness unchecked | 3:18 PM or later | 1h46 or more |
+| 1:34 PM, frying starts | 3:20 PM | 1h46 |
+| 2:51 PM, fryer rest starts after 2:50 removal | 3:21 PM | 30m |
+| 3:10 PM, fryer rest explicitly ends / carving | 3:20 PM | 10m |
+| 3:15 PM, deliberately finish and save | Frozen actual whole cook: 22h | Original target remains 3 PM |
+
+The test's 79-minute oil preheat, 76-minute fry, 19-minute fryer rest, 14-hour
+brine and 2h15 drying are asserted from explicit UI-recorded boundaries. The
+carve/serve allowance is ten minutes but the combined checkbox is completed five
+minutes after the reported carving anchor. This is actual-vs-estimate behavior;
+it does not retune the recipe or require the forecast to promise 3:15 dinner.

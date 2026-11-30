@@ -37,3 +37,20 @@ export function thanksgivingCook(recordRest=true):ExtendedMeal {
  return meal;
 }
 export const thanksgivingClock=Date.parse(thanksgivingAt('18:36'));
+
+/** Walkthrough provenance: dates/IDs and unreported event times are synthetic.
+ * Only removal 14:50, carving 15:10 and dinner 15:15 are owner-reported anchors
+ * (#174 and owner confirmation). No precise oven warming exit was reported.
+ * These browser interactions illustrate a realistic cook, not a recovered log.
+ * Keep thanksgivingCook and its production-baseline golden unchanged. */
+export const thanksgivingWalkthrough = {
+ planning:'2026-11-21T21:45:00.000Z',
+ brine:'2026-11-21T22:15:00.000Z',
+ dry:thanksgivingAt('12:15'),preheat:thanksgivingAt('13:30'),prep:thanksgivingAt('14:15'),
+ roast:thanksgivingAt('14:30'),ovenCheck:thanksgivingAt('16:31'),oilStart:thanksgivingAt('17:14'),
+ ovenFinish:thanksgivingAt('18:15'),hold:thanksgivingAt('18:17'),
+ oilReading:thanksgivingAt('18:32'),oilReady:thanksgivingAt('18:33'),fry:thanksgivingAt('18:34'),
+ fryReading:thanksgivingAt('19:12'),fryReadingAgain:thanksgivingAt('19:30'),
+ reportedRemoval:thanksgivingAt('19:50'),rest:thanksgivingAt('19:51'),
+ reportedCarving:thanksgivingAt('20:10'),reportedDinner:thanksgivingAt('20:15'),
+} as const;

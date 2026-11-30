@@ -378,3 +378,12 @@ regressions pin the production-code timing baseline, eligibility, stable ties,
 readiness, unknown/ended phases, stage counts and read-only behavior. Existing
 parallel-cooking, history, account and offline journeys remain mandatory. Local
 system Chromium is not pinned-browser or physical iPhone certification.
+
+`thanksgiving-walkthrough.spec.ts` additionally covers planning/save/reload through
+an overnight two-turkey cook and Past cooks. It seeds only the existing sanitized
+plan, then uses UI actions and elapsed browser-clock intervals. Assertions preserve
+refrigerated interval labels/durations, explicit readiness, independent holding,
+repeat readings, Home/reload and archived recipes/target/events. Reported removal,
+carving and serving anchors are distinguished from illustrative simulated actuals.
+Optional successful video/trace collection runs only on a review request; ordinary
+changed-UI CI retains this journey on Chromium and iPhone WebKit.

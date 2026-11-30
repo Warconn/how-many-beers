@@ -14,6 +14,14 @@ The Thanksgiving meal was successful: owner reports dinner served at 3:15 PM aga
 4. **Validate.** Show schedule outputs unchanged before/after, except intended guidance selection. Exercise synthetic Thanksgiving, brisket, wings and brats; focused unit/browser regressions, desktop/mobile Chromium, iPhone WebKit via existing required CI, reload, Home and archive/account preservation. Inspect before/after phone and desktop screenshots. Use risk-based tests; full release suite belongs at later dev-to-main gate. Do not weaken coverage.
 5. **Stop for review.** Feature PR targeting dev, actual Cloudflare preview URL, exact tested SHA, tests/results/limitations and short acceptance script. No automatic merge or production release, database migration, or hosted writes. If an unrelated scheduler bug is discovered, report separately rather than fixing it under #173.
 
+## Owner review follow-up (authorized after initial preview)
+
+Before accepting #173: clarify activity interval labels, compact Cooking tools,
+and extend the existing Thanksgiving browser fixture through completion/Past cooks
+with realistic clock advances and optional recorded review artifacts. Preserve all
+existing assertions. Investigate and fix the minute-boundary serving suggestion on
+a separate planning PR. Stop at validated previews; no merge or production release.
+
 ## Next: separate review / discovery, not authorized to implement
 
 - [#174](https://github.com/Warconn/how-many-beers/issues/174): post-cook actual-time corrections; assess existing append-only corrections and completed-session guards. No history mutation or schema work in #173.

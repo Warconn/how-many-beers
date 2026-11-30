@@ -367,3 +367,11 @@ activities respect authored activity/readiness boundaries. Unchecked checkpoints
 from an ended activity yield priority to current work but remain reachable in the
 flat checklist. Explicitly previewing a step remains view state; the sticky guide
 and Home continue to select the canonical meal-wide action independently.
+
+### #173 acceptance refinements
+
+Name the activity interval beside a start action's estimate: for example,
+“Refrigerated drying estimate 2 hr 15 min.” Keep authored instructions and timing
+values unchanged. Expanded Cooking tools use one compact session-timing line,
+contextual warnings/safety guidance, Add step and adjacent Finish/Cancel actions.
+Do not repeat the dish menu or checklist counts inside a large tools card.
